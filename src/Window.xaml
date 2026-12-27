@@ -1,0 +1,140 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PathQuartet" Width="850" Height="776" MinWidth="680" MinHeight="480"
+        Background="#F3F6F8" Foreground="#19313D" FontSize="14" FontFamily="Segoe UI, Microsoft JhengHei UI"
+        UseLayoutRounding="True" WindowStartupLocation="CenterScreen" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <DrawingImage x:Key="Mark">
+      <DrawingImage.Drawing><DrawingGroup>
+        <GeometryDrawing Brush="#08796C" Geometry="M0,0 H12 V12 H0 Z M16,0 H28 V12 H16 Z M0,16 H12 V28 H0 Z"/>
+        <GeometryDrawing Brush="#DA753B" Geometry="M16,16 H28 V28 H16 Z"/>
+      </DrawingGroup></DrawingImage.Drawing>
+    </DrawingImage>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#21424E"/><Setter Property="BorderBrush" Value="#CAD6DC"/>
+      <Setter Property="Height" Value="36"/><Setter Property="Padding" Value="15,0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#078476"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.72"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.53"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#2375E0"/><Setter TargetName="Box" Property="BorderThickness" Value="2"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="9,5"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#142E38"/><Setter Property="BorderBrush" Value="#CAD6DC"/>
+      <Setter Property="Height" Value="36"/>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#526974"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Row" Height="43" BorderBrush="#E7EDF0" BorderThickness="0,1,0,0" Background="White" Padding="16,0">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#F2F7FA"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#E9F4F3"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#1970C5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Window.Icon><StaticResource ResourceKey="Mark"/></Window.Icon>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="25,19,25,20">
+      <DockPanel Margin="0,0,0,16">
+        <Button x:Name="Demo" DockPanel.Dock="Right" Background="#E0F2EE" BorderBrush="#B2DBD1" Foreground="#075C54"/>
+        <Button x:Name="Language" DockPanel.Dock="Right" Margin="0,0,10,0" Background="Transparent" BorderBrush="Transparent"/>
+        <Image Source="{StaticResource Mark}" Width="25" Height="25" Margin="0,0,10,0"/>
+        <TextBlock Text="PathQuartet" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+        <TextBlock x:Name="Tagline" Style="{StaticResource Hint}" Margin="13,4,0,0"/>
+      </DockPanel>
+      <Border CornerRadius="10" Background="White" BorderThickness="1" BorderBrush="#DCE5EA" Padding="18,15,18,12">
+        <StackPanel>
+          <TextBlock x:Name="SourceLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+          <DockPanel>
+            <Button x:Name="Browse" DockPanel.Dock="Right" Margin="10,0,0,0" MinWidth="98"/>
+            <TextBox x:Name="Project" AllowDrop="True" AutomationProperties.LabeledBy="{Binding ElementName=SourceLabel}"/>
+          </DockPanel>
+          <Grid Margin="0,11,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="102"/><ColumnDefinition Width="126"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock x:Name="CommandLabel" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock x:Name="LimitLabel" Grid.Column="1" FontWeight="SemiBold" Margin="10,0,0,6"/>
+            <TextBox x:Name="Command" Grid.Row="1" FontFamily="Consolas, Microsoft JhengHei UI" AutomationProperties.LabeledBy="{Binding ElementName=CommandLabel}"/>
+            <TextBox x:Name="Limit" Grid.Row="1" Grid.Column="1" Text="60" Margin="10,0,0,0" AutomationProperties.LabeledBy="{Binding ElementName=LimitLabel}"/>
+            <Button x:Name="Run" Grid.Row="1" Grid.Column="2" Margin="10,0,0,0" Background="#076D61" Foreground="White" BorderBrush="#076D61"/>
+          </Grid>
+          <DockPanel Margin="0,9,0,0">
+            <Button x:Name="Temp" DockPanel.Dock="Right" FontSize="13" Padding="6,0" Height="25" Background="Transparent" BorderBrush="Transparent" Foreground="#076D61"/>
+            <TextBlock x:Name="Safety" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+          </DockPanel>
+        </StackPanel>
+      </Border>
+      <DockPanel Margin="0,16,0,9">
+        <Button x:Name="Save" DockPanel.Dock="Right" Height="32"/>
+        <TextBlock x:Name="Heading" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="Score" Margin="14,0,0,0" Foreground="#076D61" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      </DockPanel>
+      <Border Background="White" BorderBrush="#D6E2E8" BorderThickness="1" CornerRadius="9" Padding="0,1,0,5">
+        <StackPanel>
+          <Grid Margin="16,9,16,9">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.35*"/><ColumnDefinition Width=".85*"/><ColumnDefinition Width=".6*"/><ColumnDefinition Width=".72*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="CaseHeader" Style="{StaticResource Hint}"/>
+            <TextBlock x:Name="FolderHeader" Grid.Column="1" Style="{StaticResource Hint}"/>
+            <TextBlock x:Name="StatusHeader" Grid.Column="2" Style="{StaticResource Hint}"/>
+            <TextBlock x:Name="CodeHeader" Grid.Column="3" Style="{StaticResource Hint}" HorizontalAlignment="Right"/>
+            <TextBlock x:Name="TimeHeader" Grid.Column="4" Style="{StaticResource Hint}" HorizontalAlignment="Right"/>
+          </Grid>
+          <ListBox x:Name="Rows" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.35*"/><ColumnDefinition Width=".85*"/><ColumnDefinition Width=".6*"/><ColumnDefinition Width=".72*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Label}" Foreground="#223D49" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Name}" Grid.Column="1" FontFamily="Consolas, Microsoft JhengHei UI" Foreground="#405864" VerticalAlignment="Center"/>
+                  <Border Background="{Binding Fill}" Grid.Column="2" HorizontalAlignment="Left" CornerRadius="5" Padding="10,3">
+                    <TextBlock Text="{Binding Status}" Foreground="{Binding Ink}" FontSize="13" FontWeight="SemiBold"/>
+                  </Border>
+                  <TextBlock Text="{Binding Code}" Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Time}" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+      <Border x:Name="Notice" CornerRadius="7" Padding="13,10" Margin="0,12,0,0" Background="#E4EFEE">
+        <TextBlock x:Name="Summary" TextWrapping="Wrap" Foreground="#164D49" FontWeight="SemiBold"/>
+      </Border>
+      <TextBlock x:Name="OutputLabel" Style="{StaticResource Hint}" Margin="0,11,0,5" TextTrimming="CharacterEllipsis"/>
+      <TextBox x:Name="Output" IsReadOnly="True" Height="80" FontFamily="Consolas, Microsoft JhengHei UI" FontSize="13"
+               TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Background="White"
+               AutomationProperties.LabeledBy="{Binding ElementName=OutputLabel}"/>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
